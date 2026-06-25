@@ -1,0 +1,761 @@
+2026-06-25 12:09:52.997 +05:30 [INF] User profile is available. Using 'C:\Users\harekrushna.maharana\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-06-25 12:09:53.590 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/index.html - null null
+2026-06-25 12:09:53.651 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-06-25 12:09:53.653 +05:30 [INF] Hosting environment: Development
+2026-06-25 12:09:53.653 +05:30 [INF] Content root path: D:\Harekrushna\My Project\Assessment crntechnosoft\ProductAPI\API
+2026-06-25 12:09:55.361 +05:30 [INF] HTTP GET /swagger/index.html responded 200 in 238.4997 ms
+2026-06-25 12:09:55.374 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 12:09:55.374 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/index.html - 200 null text/html;charset=utf-8 1788.0851ms
+2026-06-25 12:09:55.386 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 9.0444ms
+2026-06-25 12:09:55.451 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 12:09:55.578 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 126.6476ms
+2026-06-25 12:09:55.675 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/v1/swagger.json - null null
+2026-06-25 12:09:55.701 +05:30 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 25.2214 ms
+2026-06-25 12:09:55.704 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 29.2919ms
+2026-06-25 12:09:56.172 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 12:09:56.175 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 2.4405ms
+2026-06-25 12:09:56.198 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 12:09:56.219 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 21.6976ms
+2026-06-25 12:10:33.359 +05:30 [INF] Request starting HTTP/2 POST https://localhost:44336/api/Auth/login - application/json 44
+2026-06-25 12:10:36.374 +05:30 [INF] Executing endpoint 'API.Controllers.AuthController.Login (API)'
+2026-06-25 12:10:36.441 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Application.DTOs.LoginDto) on controller API.Controllers.AuthController (API).
+2026-06-25 12:10:40.893 +05:30 [INF] Executed DbCommand (114ms) [Parameters=[@__dto_Username_0='?', @__dto_Password_1='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."Password", u."RefreshToken", u."RefreshTokenExpiryTime", u."Role", u."Username"
+FROM "Users" AS u
+WHERE u."Username" = @__dto_Username_0 AND u."Password" = @__dto_Password_1
+LIMIT 1
+2026-06-25 12:10:41.333 +05:30 [INF] Executed DbCommand (19ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?', @p1='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "Users" SET "RefreshToken" = @p0, "RefreshTokenExpiryTime" = @p1
+WHERE "Id" = @p2;
+2026-06-25 12:10:41.374 +05:30 [INF] Executing OkObjectResult, writing value of type 'Application.DTOs.TokenResponseDto'.
+2026-06-25 12:10:41.387 +05:30 [INF] Executed action API.Controllers.AuthController.Login (API) in 4938.5596ms
+2026-06-25 12:10:41.389 +05:30 [INF] Executed endpoint 'API.Controllers.AuthController.Login (API)'
+2026-06-25 12:10:41.393 +05:30 [INF] HTTP POST /api/Auth/login responded 200 in 8027.4844 ms
+2026-06-25 12:10:41.413 +05:30 [INF] Request finished HTTP/2 POST https://localhost:44336/api/Auth/login - 200 null application/json; charset=utf-8 8054.1856ms
+2026-06-25 12:10:56.369 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/api/Products - null null
+2026-06-25 12:10:56.497 +05:30 [INF] Executing endpoint 'API.Controllers.ProductsController.Get (API)'
+2026-06-25 12:10:56.510 +05:30 [INF] Route matched with {action = "Get", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Get() on controller API.Controllers.ProductsController (API).
+2026-06-25 12:10:56.600 +05:30 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."CreatedBy", p."CreatedOn", p."ModifiedBy", p."ModifiedOn", p."ProductName"
+FROM "Product" AS p
+2026-06-25 12:10:56.605 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[Application.DTOs.ProductResponseDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-06-25 12:10:56.610 +05:30 [INF] Executed action API.Controllers.ProductsController.Get (API) in 99.3208ms
+2026-06-25 12:10:56.611 +05:30 [INF] Executed endpoint 'API.Controllers.ProductsController.Get (API)'
+2026-06-25 12:10:56.612 +05:30 [INF] HTTP GET /api/Products responded 200 in 238.5858 ms
+2026-06-25 12:10:56.614 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/api/Products - 200 null application/json; charset=utf-8 244.1759ms
+2026-06-25 13:27:58.893 +05:30 [INF] User profile is available. Using 'C:\Users\harekrushna.maharana\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-06-25 13:27:59.076 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/index.html - null null
+2026-06-25 13:27:59.083 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-06-25 13:27:59.084 +05:30 [INF] Hosting environment: Development
+2026-06-25 13:27:59.084 +05:30 [INF] Content root path: D:\Harekrushna\My Project\Assessment crntechnosoft\ProductAPI\API
+2026-06-25 13:27:59.890 +05:30 [INF] HTTP GET /swagger/index.html responded 200 in 62.4601 ms
+2026-06-25 13:27:59.897 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/index.html - 200 null text/html;charset=utf-8 821.1796ms
+2026-06-25 13:27:59.913 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 13:27:59.918 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 3.5396ms
+2026-06-25 13:27:59.940 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 13:27:59.942 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 1.51ms
+2026-06-25 13:27:59.948 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 13:28:00.157 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 209.0648ms
+2026-06-25 13:28:00.212 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/v1/swagger.json - null null
+2026-06-25 13:28:00.217 +05:30 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 4.8977 ms
+2026-06-25 13:28:00.218 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 6.0498ms
+2026-06-25 13:28:02.316 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 13:28:02.330 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 14.5881ms
+2026-06-25 13:28:30.250 +05:30 [INF] Request starting HTTP/2 POST https://localhost:44336/api/v1.0/Auth/login - application/json 44
+2026-06-25 13:28:30.309 +05:30 [INF] Executing endpoint 'API.Controllers.AuthController.Login (API)'
+2026-06-25 13:28:30.354 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Application.DTOs.LoginDto) on controller API.Controllers.AuthController (API).
+2026-06-25 13:28:32.308 +05:30 [INF] Executed DbCommand (100ms) [Parameters=[@__dto_Username_0='?', @__dto_Password_1='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."Password", u."RefreshToken", u."RefreshTokenExpiryTime", u."Role", u."Username"
+FROM "Users" AS u
+WHERE u."Username" = @__dto_Username_0 AND u."Password" = @__dto_Password_1
+LIMIT 1
+2026-06-25 13:28:32.614 +05:30 [INF] Executed DbCommand (15ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?', @p1='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "Users" SET "RefreshToken" = @p0, "RefreshTokenExpiryTime" = @p1
+WHERE "Id" = @p2;
+2026-06-25 13:28:32.640 +05:30 [INF] Executing OkObjectResult, writing value of type 'Application.DTOs.TokenResponseDto'.
+2026-06-25 13:28:32.650 +05:30 [INF] Executed action API.Controllers.AuthController.Login (API) in 2290.4279ms
+2026-06-25 13:28:32.651 +05:30 [INF] Executed endpoint 'API.Controllers.AuthController.Login (API)'
+2026-06-25 13:28:32.654 +05:30 [INF] HTTP POST /api/v1.0/Auth/login responded 200 in 2397.0982 ms
+2026-06-25 13:28:32.666 +05:30 [INF] Request finished HTTP/2 POST https://localhost:44336/api/v1.0/Auth/login - 200 null application/json; charset=utf-8 2416.5911ms
+2026-06-25 13:28:54.490 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/api/v1.0/products - null null
+2026-06-25 13:28:54.564 +05:30 [INF] Executing endpoint 'API.Controllers.ProductsController.Get (API)'
+2026-06-25 13:28:54.570 +05:30 [INF] Route matched with {action = "Get", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Get() on controller API.Controllers.ProductsController (API).
+2026-06-25 13:28:54.621 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."CreatedBy", p."CreatedOn", p."ModifiedBy", p."ModifiedOn", p."ProductName"
+FROM "Product" AS p
+2026-06-25 13:28:54.626 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[Application.DTOs.ProductResponseDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-06-25 13:28:54.629 +05:30 [INF] Executed action API.Controllers.ProductsController.Get (API) in 58.4678ms
+2026-06-25 13:28:54.629 +05:30 [INF] Executed endpoint 'API.Controllers.ProductsController.Get (API)'
+2026-06-25 13:28:54.630 +05:30 [INF] HTTP GET /api/v1.0/products responded 200 in 138.1681 ms
+2026-06-25 13:28:54.630 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/api/v1.0/products - 200 null application/json; charset=utf-8 140.1324ms
+2026-06-25 13:53:36.412 +05:30 [INF] User profile is available. Using 'C:\Users\harekrushna.maharana\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-06-25 13:53:36.498 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/index.html - null null
+2026-06-25 13:53:36.510 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-06-25 13:53:36.510 +05:30 [INF] Hosting environment: Development
+2026-06-25 13:53:36.510 +05:30 [INF] Content root path: D:\Harekrushna\My Project\Assessment crntechnosoft\ProductAPI\API
+2026-06-25 13:53:36.602 +05:30 [INF] HTTP GET /swagger/index.html responded 200 in 35.4131 ms
+2026-06-25 13:53:36.604 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/index.html - 200 null text/html;charset=utf-8 107.85ms
+2026-06-25 13:53:36.742 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 13:53:36.742 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 13:53:36.746 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 3.0246ms
+2026-06-25 13:53:36.767 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 24.073ms
+2026-06-25 13:53:36.941 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/v1/swagger.json - null null
+2026-06-25 13:53:36.953 +05:30 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 10.9942 ms
+2026-06-25 13:53:36.954 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 12.7439ms
+2026-06-25 13:53:37.401 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 13:53:37.401 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 13:53:37.403 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 1.9873ms
+2026-06-25 13:53:37.414 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 13.3178ms
+2026-06-25 13:55:08.640 +05:30 [INF] Request starting HTTP/2 POST https://localhost:44336/api/v1.0/Auth/login - application/json 44
+2026-06-25 13:55:08.692 +05:30 [INF] Executing endpoint 'API.Controllers.AuthController.Login (API)'
+2026-06-25 13:55:08.730 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Application.DTOs.LoginDto) on controller API.Controllers.AuthController (API).
+2026-06-25 13:55:10.479 +05:30 [INF] Executed DbCommand (73ms) [Parameters=[@__dto_Username_0='?', @__dto_Password_1='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."Password", u."RefreshToken", u."RefreshTokenExpiryTime", u."Role", u."Username"
+FROM "Users" AS u
+WHERE u."Username" = @__dto_Username_0 AND u."Password" = @__dto_Password_1
+LIMIT 1
+2026-06-25 13:55:10.702 +05:30 [INF] Executed DbCommand (6ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?', @p1='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "Users" SET "RefreshToken" = @p0, "RefreshTokenExpiryTime" = @p1
+WHERE "Id" = @p2;
+2026-06-25 13:55:10.723 +05:30 [INF] Executing OkObjectResult, writing value of type 'Application.DTOs.TokenResponseDto'.
+2026-06-25 13:55:10.731 +05:30 [INF] Executed action API.Controllers.AuthController.Login (API) in 1996.3075ms
+2026-06-25 13:55:10.732 +05:30 [INF] Executed endpoint 'API.Controllers.AuthController.Login (API)'
+2026-06-25 13:55:10.734 +05:30 [INF] HTTP POST /api/v1.0/Auth/login responded 200 in 2087.7179 ms
+2026-06-25 13:55:10.746 +05:30 [INF] Request finished HTTP/2 POST https://localhost:44336/api/v1.0/Auth/login - 200 null application/json; charset=utf-8 2105.4431ms
+2026-06-25 13:56:08.784 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/api/v1.0/products - null null
+2026-06-25 13:56:08.851 +05:30 [INF] Executing endpoint 'API.Controllers.ProductsController.Get (API)'
+2026-06-25 13:56:08.857 +05:30 [INF] Route matched with {action = "Get", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Get() on controller API.Controllers.ProductsController (API).
+2026-06-25 13:56:08.902 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."CreatedBy", p."CreatedOn", p."ModifiedBy", p."ModifiedOn", p."ProductName"
+FROM "Product" AS p
+2026-06-25 13:56:08.905 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[Application.DTOs.ProductResponseDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-06-25 13:56:08.908 +05:30 [INF] Executed action API.Controllers.ProductsController.Get (API) in 50.1496ms
+2026-06-25 13:56:08.908 +05:30 [INF] Executed endpoint 'API.Controllers.ProductsController.Get (API)'
+2026-06-25 13:56:08.908 +05:30 [INF] HTTP GET /api/v1.0/products responded 200 in 122.8046 ms
+2026-06-25 13:56:08.909 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/api/v1.0/products - 200 null application/json; charset=utf-8 124.6697ms
+2026-06-25 13:57:45.958 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/api/v1.0/products/1 - null null
+2026-06-25 13:57:45.964 +05:30 [INF] Executing endpoint 'API.Controllers.ProductsController.Get (API)'
+2026-06-25 13:57:45.990 +05:30 [INF] Route matched with {action = "Get", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Get(Int32) on controller API.Controllers.ProductsController (API).
+2026-06-25 13:57:46.111 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."CreatedBy", p."CreatedOn", p."ModifiedBy", p."ModifiedOn", p."ProductName"
+FROM "Product" AS p
+WHERE p."Id" = @__p_0
+LIMIT 1
+2026-06-25 13:57:46.144 +05:30 [INF] Executing OkObjectResult, writing value of type 'Application.DTOs.ProductResponseDto'.
+2026-06-25 13:57:46.144 +05:30 [INF] Executed action API.Controllers.ProductsController.Get (API) in 154.3607ms
+2026-06-25 13:57:46.144 +05:30 [INF] Executed endpoint 'API.Controllers.ProductsController.Get (API)'
+2026-06-25 13:57:46.144 +05:30 [INF] HTTP GET /api/v1.0/products/1 responded 200 in 185.9410 ms
+2026-06-25 13:57:46.145 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/api/v1.0/products/1 - 200 null application/json; charset=utf-8 186.993ms
+2026-06-25 13:59:00.130 +05:30 [INF] Request starting HTTP/2 POST https://localhost:44336/api/v1.0/products - application/json 26
+2026-06-25 13:59:00.134 +05:30 [INF] Executing endpoint 'API.Controllers.ProductsController.Create (API)'
+2026-06-25 13:59:00.142 +05:30 [INF] Route matched with {action = "Create", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(Application.DTOs.CreateProductDto) on controller API.Controllers.ProductsController (API).
+2026-06-25 13:59:00.255 +05:30 [INF] Executed DbCommand (15ms) [Parameters=[@p0='?', @p1='?' (DbType = DateTime), @p2='?', @p3='?' (DbType = DateTime), @p4='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Product" ("CreatedBy", "CreatedOn", "ModifiedBy", "ModifiedOn", "ProductName")
+VALUES (@p0, @p1, @p2, @p3, @p4)
+RETURNING "Id";
+2026-06-25 13:59:00.277 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Int32'.
+2026-06-25 13:59:00.282 +05:30 [INF] Executed action API.Controllers.ProductsController.Create (API) in 139.6173ms
+2026-06-25 13:59:00.282 +05:30 [INF] Executed endpoint 'API.Controllers.ProductsController.Create (API)'
+2026-06-25 13:59:00.282 +05:30 [INF] HTTP POST /api/v1.0/products responded 200 in 151.5469 ms
+2026-06-25 13:59:00.283 +05:30 [INF] Request finished HTTP/2 POST https://localhost:44336/api/v1.0/products - 200 null application/json; charset=utf-8 152.2532ms
+2026-06-25 14:07:47.295 +05:30 [INF] Request starting HTTP/2 POST https://localhost:44336/api/v1/products - application/json 27
+2026-06-25 14:07:47.296 +05:30 [INF] Executing endpoint 'API.Controllers.ProductsController.Create (API)'
+2026-06-25 14:07:47.296 +05:30 [INF] Route matched with {action = "Create", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(Application.DTOs.CreateProductDto) on controller API.Controllers.ProductsController (API).
+2026-06-25 14:07:47.356 +05:30 [INF] Executed DbCommand (17ms) [Parameters=[@p0='?', @p1='?' (DbType = DateTime), @p2='?', @p3='?' (DbType = DateTime), @p4='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Product" ("CreatedBy", "CreatedOn", "ModifiedBy", "ModifiedOn", "ProductName")
+VALUES (@p0, @p1, @p2, @p3, @p4)
+RETURNING "Id";
+2026-06-25 14:07:47.358 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Int32'.
+2026-06-25 14:07:47.360 +05:30 [INF] Executed action API.Controllers.ProductsController.Create (API) in 63.1284ms
+2026-06-25 14:07:47.360 +05:30 [INF] Executed endpoint 'API.Controllers.ProductsController.Create (API)'
+2026-06-25 14:07:47.360 +05:30 [INF] HTTP POST /api/v1/products responded 200 in 65.0091 ms
+2026-06-25 14:07:47.361 +05:30 [INF] Request finished HTTP/2 POST https://localhost:44336/api/v1/products - 200 null application/json; charset=utf-8 66.0559ms
+2026-06-25 14:07:59.316 +05:30 [INF] Request starting HTTP/2 POST https://localhost:44336/api/v0/products - application/json 28
+2026-06-25 14:07:59.317 +05:30 [INF] Executing endpoint 'API.Controllers.ProductsController.Create (API)'
+2026-06-25 14:07:59.317 +05:30 [INF] Route matched with {action = "Create", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(Application.DTOs.CreateProductDto) on controller API.Controllers.ProductsController (API).
+2026-06-25 14:07:59.324 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[@p0='?', @p1='?' (DbType = DateTime), @p2='?', @p3='?' (DbType = DateTime), @p4='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Product" ("CreatedBy", "CreatedOn", "ModifiedBy", "ModifiedOn", "ProductName")
+VALUES (@p0, @p1, @p2, @p3, @p4)
+RETURNING "Id";
+2026-06-25 14:07:59.325 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Int32'.
+2026-06-25 14:07:59.325 +05:30 [INF] Executed action API.Controllers.ProductsController.Create (API) in 7.9292ms
+2026-06-25 14:07:59.325 +05:30 [INF] Executed endpoint 'API.Controllers.ProductsController.Create (API)'
+2026-06-25 14:07:59.325 +05:30 [INF] HTTP POST /api/v0/products responded 200 in 8.8476 ms
+2026-06-25 14:07:59.326 +05:30 [INF] Request finished HTTP/2 POST https://localhost:44336/api/v0/products - 200 null application/json; charset=utf-8 9.5503ms
+2026-06-25 14:08:16.987 +05:30 [INF] User profile is available. Using 'C:\Users\harekrushna.maharana\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-06-25 14:08:17.064 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/index.html - null null
+2026-06-25 14:08:17.077 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-06-25 14:08:17.077 +05:30 [INF] Hosting environment: Development
+2026-06-25 14:08:17.077 +05:30 [INF] Content root path: D:\Harekrushna\My Project\Assessment crntechnosoft\ProductAPI\API
+2026-06-25 14:08:17.165 +05:30 [INF] HTTP GET /swagger/index.html responded 200 in 42.3963 ms
+2026-06-25 14:08:17.168 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/index.html - 200 null text/html;charset=utf-8 104.8218ms
+2026-06-25 14:08:17.186 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:08:17.190 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 3.6398ms
+2026-06-25 14:08:17.201 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:08:17.201 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 0.801ms
+2026-06-25 14:08:17.203 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:08:17.223 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 20.2441ms
+2026-06-25 14:08:17.260 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/v1/swagger.json - null null
+2026-06-25 14:08:17.269 +05:30 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 8.6613 ms
+2026-06-25 14:08:17.270 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 10.494ms
+2026-06-25 14:08:18.615 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:08:18.632 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 16.8433ms
+2026-06-25 14:08:29.983 +05:30 [INF] Request starting HTTP/2 POST https://localhost:44336/api/v0/Auth/login - application/json 44
+2026-06-25 14:08:30.046 +05:30 [INF] Executing endpoint 'API.Controllers.AuthController.Login (API)'
+2026-06-25 14:08:30.105 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Application.DTOs.LoginDto) on controller API.Controllers.AuthController (API).
+2026-06-25 14:08:31.922 +05:30 [INF] Executed DbCommand (77ms) [Parameters=[@__dto_Username_0='?', @__dto_Password_1='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."Password", u."RefreshToken", u."RefreshTokenExpiryTime", u."Role", u."Username"
+FROM "Users" AS u
+WHERE u."Username" = @__dto_Username_0 AND u."Password" = @__dto_Password_1
+LIMIT 1
+2026-06-25 14:08:32.177 +05:30 [INF] Executed DbCommand (23ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?', @p1='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "Users" SET "RefreshToken" = @p0, "RefreshTokenExpiryTime" = @p1
+WHERE "Id" = @p2;
+2026-06-25 14:08:32.202 +05:30 [INF] Executing OkObjectResult, writing value of type 'Application.DTOs.TokenResponseDto'.
+2026-06-25 14:08:32.211 +05:30 [INF] Executed action API.Controllers.AuthController.Login (API) in 2100.1325ms
+2026-06-25 14:08:32.212 +05:30 [INF] Executed endpoint 'API.Controllers.AuthController.Login (API)'
+2026-06-25 14:08:32.215 +05:30 [INF] HTTP POST /api/v0/Auth/login responded 200 in 2225.9955 ms
+2026-06-25 14:08:32.228 +05:30 [INF] Request finished HTTP/2 POST https://localhost:44336/api/v0/Auth/login - 200 null application/json; charset=utf-8 2245.4998ms
+2026-06-25 14:08:48.888 +05:30 [INF] Request starting HTTP/2 POST https://localhost:44336/api/v4/Auth/login - application/json 44
+2026-06-25 14:08:48.893 +05:30 [INF] Executing endpoint 'API.Controllers.AuthController.Login (API)'
+2026-06-25 14:08:48.894 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Application.DTOs.LoginDto) on controller API.Controllers.AuthController (API).
+2026-06-25 14:08:48.932 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__dto_Username_0='?', @__dto_Password_1='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."Password", u."RefreshToken", u."RefreshTokenExpiryTime", u."Role", u."Username"
+FROM "Users" AS u
+WHERE u."Username" = @__dto_Username_0 AND u."Password" = @__dto_Password_1
+LIMIT 1
+2026-06-25 14:08:48.952 +05:30 [INF] Executed DbCommand (16ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?', @p1='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "Users" SET "RefreshToken" = @p0, "RefreshTokenExpiryTime" = @p1
+WHERE "Id" = @p2;
+2026-06-25 14:08:48.955 +05:30 [INF] Executing OkObjectResult, writing value of type 'Application.DTOs.TokenResponseDto'.
+2026-06-25 14:08:48.956 +05:30 [INF] Executed action API.Controllers.AuthController.Login (API) in 61.9662ms
+2026-06-25 14:08:48.956 +05:30 [INF] Executed endpoint 'API.Controllers.AuthController.Login (API)'
+2026-06-25 14:08:48.957 +05:30 [INF] HTTP POST /api/v4/Auth/login responded 200 in 65.6929 ms
+2026-06-25 14:08:48.958 +05:30 [INF] Request finished HTTP/2 POST https://localhost:44336/api/v4/Auth/login - 200 null application/json; charset=utf-8 70.1006ms
+2026-06-25 14:10:00.229 +05:30 [INF] User profile is available. Using 'C:\Users\harekrushna.maharana\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-06-25 14:10:00.307 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/index.html - null null
+2026-06-25 14:10:00.321 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-06-25 14:10:00.322 +05:30 [INF] Hosting environment: Development
+2026-06-25 14:10:00.322 +05:30 [INF] Content root path: D:\Harekrushna\My Project\Assessment crntechnosoft\ProductAPI\API
+2026-06-25 14:10:00.407 +05:30 [INF] HTTP GET /swagger/index.html responded 200 in 40.5340 ms
+2026-06-25 14:10:00.411 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/index.html - 200 null text/html;charset=utf-8 104.9159ms
+2026-06-25 14:10:00.438 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:10:00.439 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:10:00.440 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 1.8634ms
+2026-06-25 14:10:00.457 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 17.9634ms
+2026-06-25 14:10:00.582 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/v1/swagger.json - null null
+2026-06-25 14:10:00.587 +05:30 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 4.6051 ms
+2026-06-25 14:10:00.588 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 5.7116ms
+2026-06-25 14:10:01.121 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:10:01.121 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:10:01.123 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 1.5479ms
+2026-06-25 14:10:01.135 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 13.7167ms
+2026-06-25 14:11:11.920 +05:30 [INF] User profile is available. Using 'C:\Users\harekrushna.maharana\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-06-25 14:11:12.010 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/index.html - null null
+2026-06-25 14:11:12.031 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-06-25 14:11:12.031 +05:30 [INF] Hosting environment: Development
+2026-06-25 14:11:12.031 +05:30 [INF] Content root path: D:\Harekrushna\My Project\Assessment crntechnosoft\ProductAPI\API
+2026-06-25 14:11:12.131 +05:30 [INF] HTTP GET /swagger/index.html responded 200 in 45.0535 ms
+2026-06-25 14:11:12.134 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/index.html - 200 null text/html;charset=utf-8 125.3562ms
+2026-06-25 14:11:12.153 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:11:12.157 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 2.514ms
+2026-06-25 14:11:12.160 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:11:12.183 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 23.3233ms
+2026-06-25 14:11:12.275 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/v1/swagger.json - null null
+2026-06-25 14:11:12.283 +05:30 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 7.4141 ms
+2026-06-25 14:11:12.284 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 8.7017ms
+2026-06-25 14:11:13.468 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:11:13.468 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:11:13.471 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 2.4455ms
+2026-06-25 14:11:13.485 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 16.4708ms
+2026-06-25 14:11:30.894 +05:30 [INF] Request starting HTTP/2 POST https://localhost:44336/api/v2/Auth/login - application/json 44
+2026-06-25 14:11:30.949 +05:30 [INF] Executing endpoint 'API.Controllers.AuthController.Login (API)'
+2026-06-25 14:11:30.997 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Application.DTOs.LoginDto) on controller API.Controllers.AuthController (API).
+2026-06-25 14:11:32.641 +05:30 [INF] Executed DbCommand (74ms) [Parameters=[@__dto_Username_0='?', @__dto_Password_1='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."Password", u."RefreshToken", u."RefreshTokenExpiryTime", u."Role", u."Username"
+FROM "Users" AS u
+WHERE u."Username" = @__dto_Username_0 AND u."Password" = @__dto_Password_1
+LIMIT 1
+2026-06-25 14:11:32.880 +05:30 [INF] Executed DbCommand (7ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?', @p1='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "Users" SET "RefreshToken" = @p0, "RefreshTokenExpiryTime" = @p1
+WHERE "Id" = @p2;
+2026-06-25 14:11:32.900 +05:30 [INF] Executing OkObjectResult, writing value of type 'Application.DTOs.TokenResponseDto'.
+2026-06-25 14:11:32.907 +05:30 [INF] Executed action API.Controllers.AuthController.Login (API) in 1905.6866ms
+2026-06-25 14:11:32.908 +05:30 [INF] Executed endpoint 'API.Controllers.AuthController.Login (API)'
+2026-06-25 14:11:32.910 +05:30 [INF] HTTP POST /api/v2/Auth/login responded 200 in 2008.9982 ms
+2026-06-25 14:11:32.921 +05:30 [INF] Request finished HTTP/2 POST https://localhost:44336/api/v2/Auth/login - 200 null application/json; charset=utf-8 2026.3195ms
+2026-06-25 14:11:58.754 +05:30 [INF] User profile is available. Using 'C:\Users\harekrushna.maharana\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-06-25 14:11:58.829 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/index.html - null null
+2026-06-25 14:11:58.842 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-06-25 14:11:58.843 +05:30 [INF] Hosting environment: Development
+2026-06-25 14:11:58.843 +05:30 [INF] Content root path: D:\Harekrushna\My Project\Assessment crntechnosoft\ProductAPI\API
+2026-06-25 14:11:58.921 +05:30 [INF] HTTP GET /swagger/index.html responded 200 in 37.0261 ms
+2026-06-25 14:11:58.924 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/index.html - 200 null text/html;charset=utf-8 96.0682ms
+2026-06-25 14:11:59.069 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:11:59.070 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:11:59.074 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 5.2424ms
+2026-06-25 14:11:59.103 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 32.7678ms
+2026-06-25 14:11:59.156 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/v1/swagger.json - null null
+2026-06-25 14:11:59.164 +05:30 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 7.4802 ms
+2026-06-25 14:11:59.165 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 9.1576ms
+2026-06-25 14:12:01.374 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:12:01.374 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:12:01.380 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 2.6449ms
+2026-06-25 14:12:01.405 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 30.746ms
+2026-06-25 14:12:07.972 +05:30 [INF] Request starting HTTP/2 POST https://localhost:44336/api/v1/Auth/login - application/json 44
+2026-06-25 14:12:08.022 +05:30 [INF] Executing endpoint 'API.Controllers.AuthController.Login (API)'
+2026-06-25 14:12:08.064 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Application.DTOs.LoginDto) on controller API.Controllers.AuthController (API).
+2026-06-25 14:12:09.717 +05:30 [INF] Executed DbCommand (78ms) [Parameters=[@__dto_Username_0='?', @__dto_Password_1='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."Password", u."RefreshToken", u."RefreshTokenExpiryTime", u."Role", u."Username"
+FROM "Users" AS u
+WHERE u."Username" = @__dto_Username_0 AND u."Password" = @__dto_Password_1
+LIMIT 1
+2026-06-25 14:12:09.953 +05:30 [INF] Executed DbCommand (7ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?', @p1='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "Users" SET "RefreshToken" = @p0, "RefreshTokenExpiryTime" = @p1
+WHERE "Id" = @p2;
+2026-06-25 14:12:09.974 +05:30 [INF] Executing OkObjectResult, writing value of type 'Application.DTOs.TokenResponseDto'.
+2026-06-25 14:12:09.983 +05:30 [INF] Executed action API.Controllers.AuthController.Login (API) in 1913.4403ms
+2026-06-25 14:12:09.984 +05:30 [INF] Executed endpoint 'API.Controllers.AuthController.Login (API)'
+2026-06-25 14:12:09.986 +05:30 [INF] HTTP POST /api/v1/Auth/login responded 200 in 2008.2095 ms
+2026-06-25 14:12:09.998 +05:30 [INF] Request finished HTTP/2 POST https://localhost:44336/api/v1/Auth/login - 200 null application/json; charset=utf-8 2026.3363ms
+2026-06-25 14:12:15.223 +05:30 [INF] Request starting HTTP/2 POST https://localhost:44336/api/v6/Auth/login - application/json 44
+2026-06-25 14:12:15.227 +05:30 [INF] Executing endpoint 'API.Controllers.AuthController.Login (API)'
+2026-06-25 14:12:15.227 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Application.DTOs.LoginDto) on controller API.Controllers.AuthController (API).
+2026-06-25 14:12:15.265 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__dto_Username_0='?', @__dto_Password_1='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."Password", u."RefreshToken", u."RefreshTokenExpiryTime", u."Role", u."Username"
+FROM "Users" AS u
+WHERE u."Username" = @__dto_Username_0 AND u."Password" = @__dto_Password_1
+LIMIT 1
+2026-06-25 14:12:15.284 +05:30 [INF] Executed DbCommand (15ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?', @p1='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "Users" SET "RefreshToken" = @p0, "RefreshTokenExpiryTime" = @p1
+WHERE "Id" = @p2;
+2026-06-25 14:12:15.287 +05:30 [INF] Executing OkObjectResult, writing value of type 'Application.DTOs.TokenResponseDto'.
+2026-06-25 14:12:15.288 +05:30 [INF] Executed action API.Controllers.AuthController.Login (API) in 60.7542ms
+2026-06-25 14:12:15.288 +05:30 [INF] Executed endpoint 'API.Controllers.AuthController.Login (API)'
+2026-06-25 14:12:15.289 +05:30 [INF] HTTP POST /api/v6/Auth/login responded 200 in 63.3620 ms
+2026-06-25 14:12:15.289 +05:30 [INF] Request finished HTTP/2 POST https://localhost:44336/api/v6/Auth/login - 200 null application/json; charset=utf-8 66.0871ms
+2026-06-25 14:15:54.129 +05:30 [INF] User profile is available. Using 'C:\Users\harekrushna.maharana\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-06-25 14:15:54.208 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/index.html - null null
+2026-06-25 14:15:54.238 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-06-25 14:15:54.238 +05:30 [INF] Hosting environment: Development
+2026-06-25 14:15:54.238 +05:30 [INF] Content root path: D:\Harekrushna\My Project\Assessment crntechnosoft\ProductAPI\API
+2026-06-25 14:15:54.333 +05:30 [INF] HTTP GET /swagger/index.html responded 200 in 39.4453 ms
+2026-06-25 14:15:54.337 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/index.html - 200 null text/html;charset=utf-8 130.2389ms
+2026-06-25 14:15:54.355 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:15:54.357 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:15:54.358 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 2.6436ms
+2026-06-25 14:15:54.378 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 21.2761ms
+2026-06-25 14:15:54.478 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/v1/swagger.json - null null
+2026-06-25 14:15:54.488 +05:30 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 9.1763 ms
+2026-06-25 14:15:54.489 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 10.7389ms
+2026-06-25 14:15:54.976 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:15:54.976 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:15:54.978 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 1.1806ms
+2026-06-25 14:15:54.988 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 11.7144ms
+2026-06-25 14:16:22.794 +05:30 [INF] User profile is available. Using 'C:\Users\harekrushna.maharana\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-06-25 14:16:23.003 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/index.html - null null
+2026-06-25 14:16:23.089 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-06-25 14:16:23.090 +05:30 [INF] Hosting environment: Development
+2026-06-25 14:16:23.090 +05:30 [INF] Content root path: D:\Harekrushna\My Project\Assessment crntechnosoft\ProductAPI\API
+2026-06-25 14:16:23.343 +05:30 [INF] HTTP GET /swagger/index.html responded 200 in 125.6018 ms
+2026-06-25 14:16:23.349 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/index.html - 200 null text/html;charset=utf-8 347.6868ms
+2026-06-25 14:16:23.352 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:16:23.357 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 3.4694ms
+2026-06-25 14:16:23.377 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:16:23.377 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 0.6763ms
+2026-06-25 14:16:23.392 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:16:23.437 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 44.4272ms
+2026-06-25 14:16:23.499 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/v1/swagger.json - null null
+2026-06-25 14:16:23.511 +05:30 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 11.9682 ms
+2026-06-25 14:16:23.513 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 14.4753ms
+2026-06-25 14:16:25.771 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:16:25.797 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 25.6982ms
+2026-06-25 14:16:43.538 +05:30 [INF] User profile is available. Using 'C:\Users\harekrushna.maharana\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-06-25 14:16:43.617 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/index.html - null null
+2026-06-25 14:16:43.642 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-06-25 14:16:43.643 +05:30 [INF] Hosting environment: Development
+2026-06-25 14:16:43.643 +05:30 [INF] Content root path: D:\Harekrushna\My Project\Assessment crntechnosoft\ProductAPI\API
+2026-06-25 14:16:43.725 +05:30 [INF] HTTP GET /swagger/index.html responded 200 in 38.3794 ms
+2026-06-25 14:16:43.728 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/index.html - 200 null text/html;charset=utf-8 111.9402ms
+2026-06-25 14:16:43.749 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:16:43.749 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:16:43.754 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 3.5343ms
+2026-06-25 14:16:43.763 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:16:43.764 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 0.6646ms
+2026-06-25 14:16:43.773 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 23.4525ms
+2026-06-25 14:16:43.796 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/v1/swagger.json - null null
+2026-06-25 14:16:43.804 +05:30 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 7.6043 ms
+2026-06-25 14:16:43.805 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 8.8375ms
+2026-06-25 14:16:44.448 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:16:44.458 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 9.8883ms
+2026-06-25 14:17:05.227 +05:30 [INF] User profile is available. Using 'C:\Users\harekrushna.maharana\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-06-25 14:17:05.302 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/index.html - null null
+2026-06-25 14:17:05.327 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-06-25 14:17:05.327 +05:30 [INF] Hosting environment: Development
+2026-06-25 14:17:05.327 +05:30 [INF] Content root path: D:\Harekrushna\My Project\Assessment crntechnosoft\ProductAPI\API
+2026-06-25 14:17:05.413 +05:30 [INF] HTTP GET /swagger/index.html responded 200 in 42.4964 ms
+2026-06-25 14:17:05.415 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/index.html - 200 null text/html;charset=utf-8 113.8219ms
+2026-06-25 14:17:05.435 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:17:05.435 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:17:05.439 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 2.5321ms
+2026-06-25 14:17:05.447 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:17:05.448 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 0.5887ms
+2026-06-25 14:17:05.463 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 28.0113ms
+2026-06-25 14:17:05.481 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:17:05.487 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/v1/swagger.json - null null
+2026-06-25 14:17:05.495 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 13.817ms
+2026-06-25 14:17:05.497 +05:30 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 9.4700 ms
+2026-06-25 14:17:05.499 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 11.7737ms
+2026-06-25 14:17:15.131 +05:30 [INF] Request starting HTTP/2 POST https://localhost:44336/api/v1/Auth/login - application/json 44
+2026-06-25 14:17:19.587 +05:30 [INF] Executing endpoint 'API.Controllers.AuthController.Login (API)'
+2026-06-25 14:17:19.623 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Application.DTOs.LoginDto) on controller API.Controllers.AuthController (API).
+2026-06-25 14:17:22.088 +05:30 [INF] Executed DbCommand (28ms) [Parameters=[@__dto_Username_0='?', @__dto_Password_1='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."Password", u."RefreshToken", u."RefreshTokenExpiryTime", u."Role", u."Username"
+FROM "Users" AS u
+WHERE u."Username" = @__dto_Username_0 AND u."Password" = @__dto_Password_1
+LIMIT 1
+2026-06-25 14:17:22.250 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?', @p1='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "Users" SET "RefreshToken" = @p0, "RefreshTokenExpiryTime" = @p1
+WHERE "Id" = @p2;
+2026-06-25 14:17:22.258 +05:30 [INF] Executing OkObjectResult, writing value of type 'Application.DTOs.TokenResponseDto'.
+2026-06-25 14:17:22.261 +05:30 [INF] Executed action API.Controllers.AuthController.Login (API) in 2636.886ms
+2026-06-25 14:17:22.262 +05:30 [INF] Executed endpoint 'API.Controllers.AuthController.Login (API)'
+2026-06-25 14:17:22.262 +05:30 [INF] HTTP POST /api/v1/Auth/login responded 200 in 7108.1631 ms
+2026-06-25 14:17:22.266 +05:30 [INF] Request finished HTTP/2 POST https://localhost:44336/api/v1/Auth/login - 200 null application/json; charset=utf-8 7135.0424ms
+2026-06-25 14:17:49.725 +05:30 [INF] User profile is available. Using 'C:\Users\harekrushna.maharana\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-06-25 14:17:49.802 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/index.html - null null
+2026-06-25 14:17:49.826 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-06-25 14:17:49.827 +05:30 [INF] Hosting environment: Development
+2026-06-25 14:17:49.827 +05:30 [INF] Content root path: D:\Harekrushna\My Project\Assessment crntechnosoft\ProductAPI\API
+2026-06-25 14:17:49.911 +05:30 [INF] HTTP GET /swagger/index.html responded 200 in 39.7923 ms
+2026-06-25 14:17:49.915 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/index.html - 200 null text/html;charset=utf-8 113.4012ms
+2026-06-25 14:17:49.932 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:17:49.932 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:17:49.936 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 3.06ms
+2026-06-25 14:17:49.947 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:17:49.947 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 0.6953ms
+2026-06-25 14:17:49.957 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 24.8832ms
+2026-06-25 14:17:49.988 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/v1/swagger.json - null null
+2026-06-25 14:17:49.996 +05:30 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 6.9818 ms
+2026-06-25 14:17:49.997 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 8.7665ms
+2026-06-25 14:17:51.320 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:17:51.345 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 25.0018ms
+2026-06-25 14:18:08.987 +05:30 [INF] User profile is available. Using 'C:\Users\harekrushna.maharana\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-06-25 14:18:09.061 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/index.html - null null
+2026-06-25 14:18:09.090 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-06-25 14:18:09.090 +05:30 [INF] Hosting environment: Development
+2026-06-25 14:18:09.090 +05:30 [INF] Content root path: D:\Harekrushna\My Project\Assessment crntechnosoft\ProductAPI\API
+2026-06-25 14:18:09.170 +05:30 [INF] HTTP GET /swagger/index.html responded 200 in 39.7240 ms
+2026-06-25 14:18:09.172 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/index.html - 200 null text/html;charset=utf-8 112.0553ms
+2026-06-25 14:18:09.212 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:18:09.214 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:18:09.221 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 5.6696ms
+2026-06-25 14:18:09.245 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:18:09.246 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 0.9626ms
+2026-06-25 14:18:09.251 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 38.9897ms
+2026-06-25 14:18:09.303 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:18:09.314 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 10.8726ms
+2026-06-25 14:18:09.378 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/v1/swagger.json - null null
+2026-06-25 14:18:09.384 +05:30 [INF] HTTP GET /swagger/v1/swagger.json responded 404 in 6.3283 ms
+2026-06-25 14:18:09.387 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/v1/swagger.json - 404 null null 9.7323ms
+2026-06-25 14:19:26.492 +05:30 [INF] User profile is available. Using 'C:\Users\harekrushna.maharana\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-06-25 14:19:26.569 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/index.html - null null
+2026-06-25 14:19:26.594 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-06-25 14:19:26.594 +05:30 [INF] Hosting environment: Development
+2026-06-25 14:19:26.594 +05:30 [INF] Content root path: D:\Harekrushna\My Project\Assessment crntechnosoft\ProductAPI\API
+2026-06-25 14:19:26.680 +05:30 [INF] HTTP GET /swagger/index.html responded 200 in 41.4167 ms
+2026-06-25 14:19:26.683 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/index.html - 200 null text/html;charset=utf-8 115.2033ms
+2026-06-25 14:19:26.701 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:19:26.701 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:19:26.705 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 3.3009ms
+2026-06-25 14:19:26.716 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:19:26.717 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 0.6457ms
+2026-06-25 14:19:26.726 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 24.7249ms
+2026-06-25 14:19:26.764 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/v1/swagger.json - null null
+2026-06-25 14:19:26.770 +05:30 [INF] HTTP GET /swagger/v1/swagger.json responded 404 in 5.4888 ms
+2026-06-25 14:19:26.771 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/v1/swagger.json - 404 null null 6.8859ms
+2026-06-25 14:19:27.365 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:19:27.378 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 13.101ms
+2026-06-25 14:20:45.197 +05:30 [INF] User profile is available. Using 'C:\Users\harekrushna.maharana\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-06-25 14:20:45.270 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/index.html - null null
+2026-06-25 14:20:45.293 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-06-25 14:20:45.294 +05:30 [INF] Hosting environment: Development
+2026-06-25 14:20:45.294 +05:30 [INF] Content root path: D:\Harekrushna\My Project\Assessment crntechnosoft\ProductAPI\API
+2026-06-25 14:20:45.384 +05:30 [INF] HTTP GET /swagger/index.html responded 200 in 44.8532 ms
+2026-06-25 14:20:45.389 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/index.html - 200 null text/html;charset=utf-8 119.1697ms
+2026-06-25 14:20:45.409 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:20:45.410 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:20:45.415 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 2.9646ms
+2026-06-25 14:20:45.424 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:20:45.424 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 0.5532ms
+2026-06-25 14:20:45.433 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 24.3139ms
+2026-06-25 14:20:45.457 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:20:45.465 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 8.763ms
+2026-06-25 14:20:45.516 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/v1/swagger.json - null null
+2026-06-25 14:20:45.522 +05:30 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 5.6015 ms
+2026-06-25 14:20:45.523 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 6.7772ms
+2026-06-25 14:21:24.582 +05:30 [INF] User profile is available. Using 'C:\Users\harekrushna.maharana\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-06-25 14:21:24.657 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/index.html - null null
+2026-06-25 14:21:24.687 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-06-25 14:21:24.688 +05:30 [INF] Hosting environment: Development
+2026-06-25 14:21:24.688 +05:30 [INF] Content root path: D:\Harekrushna\My Project\Assessment crntechnosoft\ProductAPI\API
+2026-06-25 14:21:24.767 +05:30 [INF] HTTP GET /swagger/index.html responded 200 in 38.9545 ms
+2026-06-25 14:21:24.771 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/index.html - 200 null text/html;charset=utf-8 113.8556ms
+2026-06-25 14:21:24.787 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:21:24.787 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:21:24.791 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 3.1003ms
+2026-06-25 14:21:24.799 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:21:24.799 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 0.7881ms
+2026-06-25 14:21:24.812 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 24.8517ms
+2026-06-25 14:21:24.830 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:21:24.836 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/v8/swagger.json - null null
+2026-06-25 14:21:24.844 +05:30 [INF] HTTP GET /swagger/v8/swagger.json responded 404 in 7.3218 ms
+2026-06-25 14:21:24.846 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/v8/swagger.json - 404 null null 9.3819ms
+2026-06-25 14:21:24.846 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 15.4421ms
+2026-06-25 14:23:50.356 +05:30 [INF] User profile is available. Using 'C:\Users\harekrushna.maharana\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-06-25 14:23:50.434 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/index.html - null null
+2026-06-25 14:23:50.459 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-06-25 14:23:50.460 +05:30 [INF] Hosting environment: Development
+2026-06-25 14:23:50.460 +05:30 [INF] Content root path: D:\Harekrushna\My Project\Assessment crntechnosoft\ProductAPI\API
+2026-06-25 14:23:50.542 +05:30 [INF] HTTP GET /swagger/index.html responded 200 in 37.8652 ms
+2026-06-25 14:23:50.545 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/index.html - 200 null text/html;charset=utf-8 110.9881ms
+2026-06-25 14:23:50.554 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:23:50.559 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 3.5172ms
+2026-06-25 14:23:50.576 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:23:50.576 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 0.6632ms
+2026-06-25 14:23:50.586 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:23:50.608 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 21.7874ms
+2026-06-25 14:23:50.661 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/v8/swagger.json - null null
+2026-06-25 14:23:50.667 +05:30 [INF] HTTP GET /swagger/v8/swagger.json responded 200 in 5.0895 ms
+2026-06-25 14:23:50.668 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/v8/swagger.json - 200 null application/json;charset=utf-8 6.7099ms
+2026-06-25 14:23:52.865 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:23:52.882 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 17.4085ms
+2026-06-25 14:24:31.377 +05:30 [INF] User profile is available. Using 'C:\Users\harekrushna.maharana\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-06-25 14:24:31.451 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/index.html - null null
+2026-06-25 14:24:31.477 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-06-25 14:24:31.477 +05:30 [INF] Hosting environment: Development
+2026-06-25 14:24:31.477 +05:30 [INF] Content root path: D:\Harekrushna\My Project\Assessment crntechnosoft\ProductAPI\API
+2026-06-25 14:24:31.556 +05:30 [INF] HTTP GET /swagger/index.html responded 200 in 39.4780 ms
+2026-06-25 14:24:31.559 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/index.html - 200 null text/html;charset=utf-8 109.3418ms
+2026-06-25 14:24:31.575 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:24:31.575 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:24:31.578 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 2.6867ms
+2026-06-25 14:24:31.585 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:24:31.586 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 0.6936ms
+2026-06-25 14:24:31.599 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 24.6193ms
+2026-06-25 14:24:31.617 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:24:31.620 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/v8/swagger.json - null null
+2026-06-25 14:24:31.629 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 12.069ms
+2026-06-25 14:24:31.631 +05:30 [INF] HTTP GET /swagger/v8/swagger.json responded 200 in 9.7914 ms
+2026-06-25 14:24:31.632 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/v8/swagger.json - 200 null application/json;charset=utf-8 11.7357ms
+2026-06-25 14:24:38.548 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/api/v8/products - null null
+2026-06-25 14:24:38.625 +05:30 [INF] Authorization failed. These requirements were not met:
+DenyAnonymousAuthorizationRequirement: Requires an authenticated user.
+2026-06-25 14:24:38.633 +05:30 [INF] AuthenticationScheme: Bearer was challenged.
+2026-06-25 14:24:38.633 +05:30 [INF] HTTP GET /api/v8/products responded 401 in 61.7517 ms
+2026-06-25 14:24:38.635 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/api/v8/products - 401 null null 87.0421ms
+2026-06-25 14:27:15.324 +05:30 [INF] User profile is available. Using 'C:\Users\harekrushna.maharana\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-06-25 14:27:15.400 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/index.html - null null
+2026-06-25 14:27:15.427 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-06-25 14:27:15.428 +05:30 [INF] Hosting environment: Development
+2026-06-25 14:27:15.428 +05:30 [INF] Content root path: D:\Harekrushna\My Project\Assessment crntechnosoft\ProductAPI\API
+2026-06-25 14:27:15.506 +05:30 [INF] HTTP GET /swagger/index.html responded 200 in 39.6458 ms
+2026-06-25 14:27:15.509 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/index.html - 200 null text/html;charset=utf-8 109.5408ms
+2026-06-25 14:27:15.540 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:27:15.540 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:27:15.543 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 2.9378ms
+2026-06-25 14:27:15.554 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:27:15.554 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 0.5238ms
+2026-06-25 14:27:15.563 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 23.6313ms
+2026-06-25 14:27:15.597 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/v8/swagger.json - null null
+2026-06-25 14:27:15.603 +05:30 [INF] HTTP GET /swagger/v8/swagger.json responded 200 in 5.6690 ms
+2026-06-25 14:27:15.604 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/v8/swagger.json - 200 null application/json;charset=utf-8 7.01ms
+2026-06-25 14:27:16.269 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:27:16.281 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 12.584ms
+2026-06-25 14:27:19.029 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/api/v8/products - null null
+2026-06-25 14:27:19.097 +05:30 [INF] Authorization failed. These requirements were not met:
+DenyAnonymousAuthorizationRequirement: Requires an authenticated user.
+2026-06-25 14:27:19.109 +05:30 [INF] AuthenticationScheme: Bearer was challenged.
+2026-06-25 14:27:19.109 +05:30 [INF] HTTP GET /api/v8/products responded 401 in 59.2296 ms
+2026-06-25 14:27:19.110 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/api/v8/products - 401 null application/json 81.9184ms
+2026-06-25 14:32:31.068 +05:30 [INF] User profile is available. Using 'C:\Users\harekrushna.maharana\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-06-25 14:32:31.157 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/index.html - null null
+2026-06-25 14:32:31.181 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-06-25 14:32:31.181 +05:30 [INF] Hosting environment: Development
+2026-06-25 14:32:31.181 +05:30 [INF] Content root path: D:\Harekrushna\My Project\Assessment crntechnosoft\ProductAPI\API
+2026-06-25 14:32:31.284 +05:30 [INF] HTTP GET /swagger/index.html responded 200 in 39.8714 ms
+2026-06-25 14:32:31.288 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/index.html - 200 null text/html;charset=utf-8 132.1977ms
+2026-06-25 14:32:31.318 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:32:31.319 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:32:31.320 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 1.7964ms
+2026-06-25 14:32:31.339 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 19.6822ms
+2026-06-25 14:32:31.459 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/v8/swagger.json - null null
+2026-06-25 14:32:31.464 +05:30 [INF] HTTP GET /swagger/v8/swagger.json responded 200 in 5.1312 ms
+2026-06-25 14:32:31.465 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/v8/swagger.json - 200 null application/json;charset=utf-8 6.4601ms
+2026-06-25 14:32:31.970 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:32:31.970 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:32:31.971 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 0.913ms
+2026-06-25 14:32:31.980 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 10.3358ms
+2026-06-25 14:32:40.462 +05:30 [INF] Request starting HTTP/2 POST https://localhost:44336/api/v8/Auth/login - application/json 44
+2026-06-25 14:32:40.521 +05:30 [INF] Executing endpoint 'API.Controllers.AuthController.Login (API)'
+2026-06-25 14:32:40.556 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Application.DTOs.LoginDto) on controller API.Controllers.AuthController (API).
+2026-06-25 14:32:42.252 +05:30 [INF] Executed DbCommand (84ms) [Parameters=[@__dto_Username_0='?', @__dto_Password_1='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."Password", u."RefreshToken", u."RefreshTokenExpiryTime", u."Role", u."Username"
+FROM "Users" AS u
+WHERE u."Username" = @__dto_Username_0 AND u."Password" = @__dto_Password_1
+LIMIT 1
+2026-06-25 14:32:42.505 +05:30 [INF] Executed DbCommand (8ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?', @p1='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "Users" SET "RefreshToken" = @p0, "RefreshTokenExpiryTime" = @p1
+WHERE "Id" = @p2;
+2026-06-25 14:32:42.531 +05:30 [INF] Executing OkObjectResult, writing value of type 'Application.DTOs.TokenResponseDto'.
+2026-06-25 14:32:42.543 +05:30 [INF] Executed action API.Controllers.AuthController.Login (API) in 1981.2156ms
+2026-06-25 14:32:42.544 +05:30 [INF] Executed endpoint 'API.Controllers.AuthController.Login (API)'
+2026-06-25 14:32:42.547 +05:30 [INF] HTTP POST /api/v8/Auth/login responded 200 in 2065.2136 ms
+2026-06-25 14:32:42.560 +05:30 [INF] Request finished HTTP/2 POST https://localhost:44336/api/v8/Auth/login - 200 null application/json; charset=utf-8 2097.5864ms
+2026-06-25 14:32:57.052 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/api/v8/products - null null
+2026-06-25 14:32:57.130 +05:30 [INF] Executing endpoint 'API.Controllers.ProductsController.Get (API)'
+2026-06-25 14:32:57.138 +05:30 [INF] Route matched with {action = "Get", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Get() on controller API.Controllers.ProductsController (API).
+2026-06-25 14:32:57.198 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."CreatedBy", p."CreatedOn", p."ModifiedBy", p."ModifiedOn", p."ProductName"
+FROM "Product" AS p
+2026-06-25 14:32:57.202 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[Application.DTOs.ProductResponseDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-06-25 14:32:57.206 +05:30 [INF] Executed action API.Controllers.ProductsController.Get (API) in 68.0747ms
+2026-06-25 14:32:57.206 +05:30 [INF] Executed endpoint 'API.Controllers.ProductsController.Get (API)'
+2026-06-25 14:32:57.207 +05:30 [INF] HTTP GET /api/v8/products responded 200 in 152.4075 ms
+2026-06-25 14:32:57.207 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/api/v8/products - 200 null application/json; charset=utf-8 155.3832ms
+2026-06-25 14:34:09.091 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/api/v8/products - null null
+2026-06-25 14:34:09.104 +05:30 [INF] Failed to validate the token.
+Microsoft.IdentityModel.Tokens.SecurityTokenExpiredException: IDX10223: Lifetime validation failed. The token is expired. ValidTo (UTC): '25-Jun-26 9:03:42 AM', Current time (UTC): '25-Jun-26 9:04:09 AM'.
+   at Microsoft.IdentityModel.Tokens.ValidatorUtilities.ValidateLifetime(Nullable`1 notBefore, Nullable`1 expires, SecurityToken securityToken, TokenValidationParameters validationParameters)
+   at Microsoft.IdentityModel.Tokens.Validators.ValidateLifetime(Nullable`1 notBefore, Nullable`1 expires, SecurityToken securityToken, TokenValidationParameters validationParameters)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ValidateTokenPayloadAsync(JsonWebToken jsonWebToken, TokenValidationParameters validationParameters, BaseConfiguration configuration)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ValidateJWSAsync(JsonWebToken jsonWebToken, TokenValidationParameters validationParameters, BaseConfiguration configuration)
+2026-06-25 14:34:09.128 +05:30 [INF] Bearer was not authenticated. Failure message: IDX10223: Lifetime validation failed. The token is expired. ValidTo (UTC): '25-Jun-26 9:03:42 AM', Current time (UTC): '25-Jun-26 9:04:09 AM'.
+2026-06-25 14:34:09.131 +05:30 [INF] Authorization failed. These requirements were not met:
+DenyAnonymousAuthorizationRequirement: Requires an authenticated user.
+2026-06-25 14:34:09.146 +05:30 [INF] AuthenticationScheme: Bearer was challenged.
+2026-06-25 14:34:09.147 +05:30 [INF] HTTP GET /api/v8/products responded 401 in 55.1375 ms
+2026-06-25 14:34:09.147 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/api/v8/products - 401 null application/json; charset=utf-8 55.9269ms
+2026-06-25 14:34:51.251 +05:30 [INF] Request starting HTTP/2 POST https://localhost:44336/api/v8/Auth/refresh-token - application/json 472
+2026-06-25 14:34:51.253 +05:30 [INF] Failed to validate the token.
+Microsoft.IdentityModel.Tokens.SecurityTokenExpiredException: IDX10223: Lifetime validation failed. The token is expired. ValidTo (UTC): '25-Jun-26 9:03:42 AM', Current time (UTC): '25-Jun-26 9:04:51 AM'.
+   at Microsoft.IdentityModel.Tokens.ValidatorUtilities.ValidateLifetime(Nullable`1 notBefore, Nullable`1 expires, SecurityToken securityToken, TokenValidationParameters validationParameters)
+   at Microsoft.IdentityModel.Tokens.Validators.ValidateLifetime(Nullable`1 notBefore, Nullable`1 expires, SecurityToken securityToken, TokenValidationParameters validationParameters)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ValidateTokenPayloadAsync(JsonWebToken jsonWebToken, TokenValidationParameters validationParameters, BaseConfiguration configuration)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ValidateJWSAsync(JsonWebToken jsonWebToken, TokenValidationParameters validationParameters, BaseConfiguration configuration)
+2026-06-25 14:34:51.255 +05:30 [INF] Bearer was not authenticated. Failure message: IDX10223: Lifetime validation failed. The token is expired. ValidTo (UTC): '25-Jun-26 9:03:42 AM', Current time (UTC): '25-Jun-26 9:04:51 AM'.
+2026-06-25 14:34:51.256 +05:30 [INF] Authorization failed. These requirements were not met:
+DenyAnonymousAuthorizationRequirement: Requires an authenticated user.
+2026-06-25 14:34:51.257 +05:30 [INF] AuthenticationScheme: Bearer was challenged.
+2026-06-25 14:34:51.257 +05:30 [INF] HTTP POST /api/v8/Auth/refresh-token responded 401 in 4.8245 ms
+2026-06-25 14:34:51.258 +05:30 [INF] Request finished HTTP/2 POST https://localhost:44336/api/v8/Auth/refresh-token - 401 null application/json; charset=utf-8 6.8393ms
+2026-06-25 14:35:08.557 +05:30 [INF] User profile is available. Using 'C:\Users\harekrushna.maharana\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-06-25 14:35:08.631 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/index.html - null null
+2026-06-25 14:35:08.657 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-06-25 14:35:08.657 +05:30 [INF] Hosting environment: Development
+2026-06-25 14:35:08.657 +05:30 [INF] Content root path: D:\Harekrushna\My Project\Assessment crntechnosoft\ProductAPI\API
+2026-06-25 14:35:08.749 +05:30 [INF] HTTP GET /swagger/index.html responded 200 in 48.2845 ms
+2026-06-25 14:35:08.752 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/index.html - 200 null text/html;charset=utf-8 121.1335ms
+2026-06-25 14:35:08.815 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:35:08.815 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:35:08.819 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 2.841ms
+2026-06-25 14:35:08.838 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 22.8555ms
+2026-06-25 14:35:08.872 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/v8/swagger.json - null null
+2026-06-25 14:35:08.881 +05:30 [INF] HTTP GET /swagger/v8/swagger.json responded 200 in 8.3896 ms
+2026-06-25 14:35:08.882 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/v8/swagger.json - 200 null application/json;charset=utf-8 10.1843ms
+2026-06-25 14:35:10.118 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:35:10.118 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:35:10.121 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 2.814ms
+2026-06-25 14:35:10.129 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 10.8555ms
+2026-06-25 14:35:27.325 +05:30 [INF] Request starting HTTP/2 POST https://localhost:44336/api/v8/Auth/login - application/json 44
+2026-06-25 14:35:27.385 +05:30 [INF] Executing endpoint 'API.Controllers.AuthController.Login (API)'
+2026-06-25 14:35:27.420 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Application.DTOs.LoginDto) on controller API.Controllers.AuthController (API).
+2026-06-25 14:35:29.067 +05:30 [INF] Executed DbCommand (73ms) [Parameters=[@__dto_Username_0='?', @__dto_Password_1='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."Password", u."RefreshToken", u."RefreshTokenExpiryTime", u."Role", u."Username"
+FROM "Users" AS u
+WHERE u."Username" = @__dto_Username_0 AND u."Password" = @__dto_Password_1
+LIMIT 1
+2026-06-25 14:35:29.306 +05:30 [INF] Executed DbCommand (21ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?', @p1='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "Users" SET "RefreshToken" = @p0, "RefreshTokenExpiryTime" = @p1
+WHERE "Id" = @p2;
+2026-06-25 14:35:29.330 +05:30 [INF] Executing OkObjectResult, writing value of type 'Application.DTOs.TokenResponseDto'.
+2026-06-25 14:35:29.341 +05:30 [INF] Executed action API.Controllers.AuthController.Login (API) in 1915.1159ms
+2026-06-25 14:35:29.342 +05:30 [INF] Executed endpoint 'API.Controllers.AuthController.Login (API)'
+2026-06-25 14:35:29.345 +05:30 [INF] HTTP POST /api/v8/Auth/login responded 200 in 2000.1771 ms
+2026-06-25 14:35:29.358 +05:30 [INF] Request finished HTTP/2 POST https://localhost:44336/api/v8/Auth/login - 200 null application/json; charset=utf-8 2032.5311ms
+2026-06-25 14:36:13.630 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/api/v8/products - null null
+2026-06-25 14:36:13.698 +05:30 [INF] Executing endpoint 'API.Controllers.ProductsController.Get (API)'
+2026-06-25 14:36:13.706 +05:30 [INF] Route matched with {action = "Get", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Get() on controller API.Controllers.ProductsController (API).
+2026-06-25 14:36:13.760 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."CreatedBy", p."CreatedOn", p."ModifiedBy", p."ModifiedOn", p."ProductName"
+FROM "Product" AS p
+2026-06-25 14:36:13.765 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[Application.DTOs.ProductResponseDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-06-25 14:36:13.769 +05:30 [INF] Executed action API.Controllers.ProductsController.Get (API) in 63.307ms
+2026-06-25 14:36:13.769 +05:30 [INF] Executed endpoint 'API.Controllers.ProductsController.Get (API)'
+2026-06-25 14:36:13.770 +05:30 [INF] HTTP GET /api/v8/products responded 200 in 137.8156 ms
+2026-06-25 14:36:13.770 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/api/v8/products - 200 null application/json; charset=utf-8 140.1689ms
+2026-06-25 14:36:53.623 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/api/v8/products - null null
+2026-06-25 14:36:53.634 +05:30 [INF] Failed to validate the token.
+Microsoft.IdentityModel.Tokens.SecurityTokenExpiredException: IDX10223: Lifetime validation failed. The token is expired. ValidTo (UTC): '25-Jun-26 9:06:29 AM', Current time (UTC): '25-Jun-26 9:06:53 AM'.
+   at Microsoft.IdentityModel.Tokens.ValidatorUtilities.ValidateLifetime(Nullable`1 notBefore, Nullable`1 expires, SecurityToken securityToken, TokenValidationParameters validationParameters)
+   at Microsoft.IdentityModel.Tokens.Validators.ValidateLifetime(Nullable`1 notBefore, Nullable`1 expires, SecurityToken securityToken, TokenValidationParameters validationParameters)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ValidateTokenPayloadAsync(JsonWebToken jsonWebToken, TokenValidationParameters validationParameters, BaseConfiguration configuration)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ValidateJWSAsync(JsonWebToken jsonWebToken, TokenValidationParameters validationParameters, BaseConfiguration configuration)
+2026-06-25 14:36:53.655 +05:30 [INF] Bearer was not authenticated. Failure message: IDX10223: Lifetime validation failed. The token is expired. ValidTo (UTC): '25-Jun-26 9:06:29 AM', Current time (UTC): '25-Jun-26 9:06:53 AM'.
+2026-06-25 14:36:53.657 +05:30 [INF] Authorization failed. These requirements were not met:
+DenyAnonymousAuthorizationRequirement: Requires an authenticated user.
+2026-06-25 14:36:53.671 +05:30 [INF] AuthenticationScheme: Bearer was challenged.
+2026-06-25 14:36:53.671 +05:30 [INF] HTTP GET /api/v8/products responded 401 in 47.5847 ms
+2026-06-25 14:36:53.672 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/api/v8/products - 401 null application/json; charset=utf-8 48.316ms
+2026-06-25 14:36:57.094 +05:30 [INF] Request starting HTTP/2 POST https://localhost:44336/api/v8/Auth/refresh-token - application/json 472
+2026-06-25 14:36:57.096 +05:30 [INF] Failed to validate the token.
+Microsoft.IdentityModel.Tokens.SecurityTokenExpiredException: IDX10223: Lifetime validation failed. The token is expired. ValidTo (UTC): '25-Jun-26 9:06:29 AM', Current time (UTC): '25-Jun-26 9:06:57 AM'.
+   at Microsoft.IdentityModel.Tokens.ValidatorUtilities.ValidateLifetime(Nullable`1 notBefore, Nullable`1 expires, SecurityToken securityToken, TokenValidationParameters validationParameters)
+   at Microsoft.IdentityModel.Tokens.Validators.ValidateLifetime(Nullable`1 notBefore, Nullable`1 expires, SecurityToken securityToken, TokenValidationParameters validationParameters)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ValidateTokenPayloadAsync(JsonWebToken jsonWebToken, TokenValidationParameters validationParameters, BaseConfiguration configuration)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ValidateJWSAsync(JsonWebToken jsonWebToken, TokenValidationParameters validationParameters, BaseConfiguration configuration)
+2026-06-25 14:36:57.097 +05:30 [INF] Bearer was not authenticated. Failure message: IDX10223: Lifetime validation failed. The token is expired. ValidTo (UTC): '25-Jun-26 9:06:29 AM', Current time (UTC): '25-Jun-26 9:06:57 AM'.
+2026-06-25 14:36:57.097 +05:30 [INF] Executing endpoint 'API.Controllers.AuthController.RefreshToken (API)'
+2026-06-25 14:36:57.105 +05:30 [INF] Route matched with {action = "RefreshToken", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] RefreshToken(Application.DTOs.RefreshTokenRequest) on controller API.Controllers.AuthController (API).
+2026-06-25 14:36:57.207 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_RefreshToken_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."Password", u."RefreshToken", u."RefreshTokenExpiryTime", u."Role", u."Username"
+FROM "Users" AS u
+WHERE u."RefreshToken" = @__request_RefreshToken_0
+LIMIT 1
+2026-06-25 14:36:57.211 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@p1='?' (DbType = Int32), @p0='?'], CommandType='"Text"', CommandTimeout='30']
+UPDATE "Users" SET "RefreshToken" = @p0
+WHERE "Id" = @p1;
+2026-06-25 14:36:57.212 +05:30 [INF] Executing OkObjectResult, writing value of type 'Application.DTOs.TokenResponseDto'.
+2026-06-25 14:36:57.212 +05:30 [INF] Executed action API.Controllers.AuthController.RefreshToken (API) in 106.3493ms
+2026-06-25 14:36:57.212 +05:30 [INF] Executed endpoint 'API.Controllers.AuthController.RefreshToken (API)'
+2026-06-25 14:36:57.212 +05:30 [INF] HTTP POST /api/v8/Auth/refresh-token responded 200 in 116.8991 ms
+2026-06-25 14:36:57.212 +05:30 [INF] Request finished HTTP/2 POST https://localhost:44336/api/v8/Auth/refresh-token - 200 null application/json; charset=utf-8 118.673ms
+2026-06-25 14:37:12.311 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/api/v8/products - null null
+2026-06-25 14:37:12.312 +05:30 [INF] Executing endpoint 'API.Controllers.ProductsController.Get (API)'
+2026-06-25 14:37:12.312 +05:30 [INF] Route matched with {action = "Get", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Get() on controller API.Controllers.ProductsController (API).
+2026-06-25 14:37:12.316 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."CreatedBy", p."CreatedOn", p."ModifiedBy", p."ModifiedOn", p."ProductName"
+FROM "Product" AS p
+2026-06-25 14:37:12.317 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[Application.DTOs.ProductResponseDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-06-25 14:37:12.318 +05:30 [INF] Executed action API.Controllers.ProductsController.Get (API) in 5.9992ms
+2026-06-25 14:37:12.318 +05:30 [INF] Executed endpoint 'API.Controllers.ProductsController.Get (API)'
+2026-06-25 14:37:12.318 +05:30 [INF] HTTP GET /api/v8/products responded 200 in 7.4656 ms
+2026-06-25 14:37:12.319 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/api/v8/products - 200 null application/json; charset=utf-8 8.3651ms
+2026-06-25 14:41:27.389 +05:30 [INF] User profile is available. Using 'C:\Users\harekrushna.maharana\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-06-25 14:41:27.466 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/index.html - null null
+2026-06-25 14:41:27.492 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-06-25 14:41:27.493 +05:30 [INF] Hosting environment: Development
+2026-06-25 14:41:27.493 +05:30 [INF] Content root path: D:\Harekrushna\My Project\Assessment crntechnosoft\ProductAPI\API
+2026-06-25 14:41:27.571 +05:30 [INF] HTTP GET /swagger/index.html responded 200 in 38.5174 ms
+2026-06-25 14:41:27.585 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/index.html - 200 null text/html;charset=utf-8 119.286ms
+2026-06-25 14:41:27.677 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:41:27.681 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:41:27.683 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 4.4681ms
+2026-06-25 14:41:27.703 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 22.2766ms
+2026-06-25 14:41:27.869 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/v8/swagger.json - null null
+2026-06-25 14:41:27.876 +05:30 [INF] HTTP GET /swagger/v8/swagger.json responded 200 in 7.0809 ms
+2026-06-25 14:41:27.877 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/v8/swagger.json - 200 null application/json;charset=utf-8 8.5014ms
+2026-06-25 14:41:28.250 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-25 14:41:28.250 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-25 14:41:28.250 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 0.6937ms
+2026-06-25 14:41:28.263 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 13.0038ms

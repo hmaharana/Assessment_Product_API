@@ -1,0 +1,11 @@
+D:\Harekrushna\My Project\Assessment crntechnosoft\ProductAPI\Domain\bin\Debug\net8.0\Domain.deps.json
+D:\Harekrushna\My Project\Assessment crntechnosoft\ProductAPI\Domain\bin\Debug\net8.0\Domain.dll
+D:\Harekrushna\My Project\Assessment crntechnosoft\ProductAPI\Domain\bin\Debug\net8.0\Domain.pdb
+D:\Harekrushna\My Project\Assessment crntechnosoft\ProductAPI\Domain\obj\Debug\net8.0\Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\Harekrushna\My Project\Assessment crntechnosoft\ProductAPI\Domain\obj\Debug\net8.0\Domain.AssemblyInfoInputs.cache
+D:\Harekrushna\My Project\Assessment crntechnosoft\ProductAPI\Domain\obj\Debug\net8.0\Domain.AssemblyInfo.cs
+D:\Harekrushna\My Project\Assessment crntechnosoft\ProductAPI\Domain\obj\Debug\net8.0\Domain.csproj.CoreCompileInputs.cache
+D:\Harekrushna\My Project\Assessment crntechnosoft\ProductAPI\Domain\obj\Debug\net8.0\Domain.dll
+D:\Harekrushna\My Project\Assessment crntechnosoft\ProductAPI\Domain\obj\Debug\net8.0\refint\Domain.dll
+D:\Harekrushna\My Project\Assessment crntechnosoft\ProductAPI\Domain\obj\Debug\net8.0\Domain.pdb
+D:\Harekrushna\My Project\Assessment crntechnosoft\ProductAPI\Domain\obj\Debug\net8.0\ref\Domain.dll

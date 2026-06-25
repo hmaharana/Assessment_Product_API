@@ -1,0 +1,36 @@
+services:
+
+  postgresdb:
+    image: postgres:16
+    container_name: postgresdb
+    restart: always
+
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 12345
+      POSTGRES_DB: ProductAPI
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  productapi:
+    container_name: productapi
+
+    build:
+      context: .
+      dockerfile: API/Dockerfile
+
+    ports:
+      - "5000:8080"
+
+    depends_on:
+      - postgresdb
+
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+
+volumes:
+  postgres_data:

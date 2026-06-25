@@ -1,0 +1,18 @@
+2026-06-24 16:41:40.052 +05:30 [INF] User profile is available. Using 'C:\Users\harekrushna.maharana\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-06-24 16:41:40.291 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/index.html - null null
+2026-06-24 16:41:40.344 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-06-24 16:41:40.345 +05:30 [INF] Hosting environment: Development
+2026-06-24 16:41:40.345 +05:30 [INF] Content root path: D:\Harekrushna\My Project\Assessment crntechnosoft\ProductAPI\API
+2026-06-24 16:41:41.149 +05:30 [INF] HTTP GET /swagger/index.html responded 200 in 97.3328 ms
+2026-06-24 16:41:41.156 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/index.html - 200 null text/html;charset=utf-8 869.1309ms
+2026-06-24 16:41:41.162 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-24 16:41:41.168 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 4.5501ms
+2026-06-24 16:41:41.200 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-24 16:41:41.492 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 291.6388ms
+2026-06-24 16:41:41.534 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/swagger/v1/swagger.json - null null
+2026-06-24 16:41:41.546 +05:30 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 12.5351 ms
+2026-06-24 16:41:41.548 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 14.7361ms
+2026-06-24 16:41:41.689 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - null null
+2026-06-24 16:41:41.690 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_framework/aspnetcore-browser-refresh.js - 200 13742 application/javascript; charset=utf-8 0.9272ms
+2026-06-24 16:41:43.398 +05:30 [INF] Request starting HTTP/2 GET https://localhost:44336/_vs/browserLink - null null
+2026-06-24 16:41:43.411 +05:30 [INF] Request finished HTTP/2 GET https://localhost:44336/_vs/browserLink - 200 null text/javascript; charset=UTF-8 12.8672ms
